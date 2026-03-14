@@ -1,3 +1,5 @@
+[Home](../)
+
 ## Setup Guide
 
 1. [[Setup Server]]
