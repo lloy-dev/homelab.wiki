@@ -60,7 +60,19 @@ Under Settings > Personal Settings > [Keys](https://login.tailscale.com/admin/se
    - DNS Provider: `Cloudflare`
    - Add the token generated from Cloudflare.
 
-## 2.7 Adding A Proxy Host
+## 2.7 Renewing A Certificate
+
+1. Edit the Docker Compose file for Nginx Proxy Manager
+2. Add the following in `config/tailscale.json` and `up` the container.
+  ```
+      "80": {
+        "TCPForward": "nginx-proxy-manager:80"
+      }
+  ```
+3. Navigate to the Nginx Proxy Manager dashboard > Certificates > 3 dots icon > Renew.
+4. After successfully renewed, you can revert the changes from `config/tailscale.json` from step 2.
+
+## 2.8 Adding A Proxy Host
 
 1. In the Nginx Proxy Manager Dashboard, click Proxy Hosts and Add Proxy Host.
 2. Fill up fields
