@@ -9,5 +9,5 @@
 
 ## App Configurations
 
-[Pi-hole](../App-Configurations#pi-hole)
-[Vaultwarden](../App-Configurations##vaultwarden)
+[Pi-hole](./App-Configurations#pi-hole)\
+[Vaultwarden](./App-Configurations#vaultwarden)
