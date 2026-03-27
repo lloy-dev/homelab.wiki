@@ -16,8 +16,8 @@ pihole setpassword
 
 ### Securing Admin Token
 
-Enter while docker container is running
+Make sure the docker container is running and enter the command below.
 ```bash
 docker exec -it vaultwarden_server /vaultwarden hash
 ```
-Then put the generated string in the `.env` or replace the value from the web app.
+Enter a strong password you want to use for Admin login. A hash will be generated then put the generated string in the `.env` or replace the value from the web app.
