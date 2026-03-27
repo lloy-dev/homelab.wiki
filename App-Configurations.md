@@ -12,6 +12,10 @@ Set a password
 pihole setpassword
 ```
 
+### Recommended Block List
+
+- https://github.com/hagezi/dns-blocklists
+
 ## Vaultwarden
 
 ### Securing Admin Token
