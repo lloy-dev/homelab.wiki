@@ -1,6 +1,7 @@
 ## HomeLab
 
-[Home](../)
+[Home](./)\
+[Backup](./#backup)
 
 ## Setup Guide
 
