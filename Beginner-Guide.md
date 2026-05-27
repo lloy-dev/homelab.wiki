@@ -30,7 +30,7 @@ Official Repository of Vaultwarden: https://github.com/dani-garcia/vaultwarden
 
 1. Setup a folder/directory in your somewhere in your machine where we will be working on.
 2. Create a `docker-compose.yml` file in that directory. This is the [minimal compose file](https://github.com/dani-garcia/vaultwarden#docker-compose).
-    ```
+    ```yml
     services:
       vaultwarden:
         image: vaultwarden/server:latest
@@ -53,3 +53,46 @@ Official Repository of Vaultwarden: https://github.com/dani-garcia/vaultwarden
 
 The initial steps above will only get us Vaultwarden running locally. Now we'll add Tailscale as a sidecar to make it available within the Tailnet and make it more secure with https.
 
+1. Make some updates in the `docker-compose.yml` file.
+    - Add the Tailscale sidecar called `vaultwarden-tailscale`.
+    - Remove `ports` from `vaultwarden`. We won't need to expose the ports here anymore
+    - Add `network_mode: "service:vaultwarden-tailscale"` in `vaultwarden`. This will make vaultwarden share the same network as Tailscale.
+
+```yml
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    network_mode: "service:vaultwarden-tailscale"
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://vw.domain.tld" # we will update this next
+    volumes:
+      - ./vw-data/:/data/
+
+  vaultwarden-tailscale:
+    image: tailscale/tailscale:latest
+    container_name: vaultwarden_tailscale
+    hostname: vaultwarden-test
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - TS_AUTHKEY=tskey-client-notAReal-OAuthClientSecret1Atawk # we will update this next
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_USERSPACE=false
+      - TS_SERVE_CONFIG=/config/tailscale.json
+    volumes:
+      - .ts-data:/var/lib/tailscale
+      - ./config:/config
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    restart: unless-stopped
+```
+2. Find your [Tailnet DNS name](https://login.tailscale.com/admin/dns). I will be referring this as `xxx.ts.net`.
+    <img width="792" height="545" alt="image" src="https://github.com/user-attachments/assets/24b05642-3f0b-42d9-887d-11f42d83ed73" />
+3. Back to your `docker-compose.yml` file, update the `DOMAIN` environment of `vaultwarden`. `vaultwarden-test` came from the `hostname` of `vaultwarden-tailscale`. Make sure to replace the `xxx`.
+    ```
+    environment:
+      DOMAIN: "https://vaultwarden-test.xxx.ts.net"
+    ```
