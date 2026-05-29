@@ -150,11 +150,12 @@ services:
 11. After the containers has successfully started, we'll need to approve the device in your Tailscale Admin.
 
     <img width="100%" alt="Machine approval preview" src="https://github.com/user-attachments/assets/777a10ca-68d8-4423-8e46-ced9be98f949" />
+
 12. After approval, try accessing https://vaultwarden-test.xxx.ts.net and creating an account. You can use any e-mail even if it does not exist. This will not send out any actual e-mail as you'll need to setup SMTP for that.
 
 ### Using the Official Bitwarden Client Apps
 
-1. Download one of [Bitwarden's official client apps](https://bitwarden.com/download/). I'll be using the Bitwarden Firefox extension for this guide. This is pretty much similar to any device you want to use. You can even use your mobile device. Just make sure your devices are connected to the same Tailnet and make sure your docker container is up and running.
+1. Download one of [Bitwarden's official client apps](https://bitwarden.com/download/). I'll be using the Bitwarden Firefox extension for this guide. This is pretty much similar to any device you want to use. You can even use your mobile device. Just make sure your devices are connected to the same Tailnet and make sure the Vaultwarden container we setup earlier is up and running.
 2. Open the Bitwarden app and select the "self-hosted" option.
 
     <img width="471" alt="Bitwarden Extension start" src="https://github.com/user-attachments/assets/5a6cdd9f-6663-47fd-8e0f-62b566ddfa8b" />
