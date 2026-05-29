@@ -13,6 +13,9 @@ Tailscale will allow you to access your machines/servers remotely without exposi
     <img width="100%" alt="Device setup guide" src="https://github.com/user-attachments/assets/5775e904-0849-4fe0-98a1-77881dbab31a" />
 
 3. Open the Tailscale client you just installed (depending on your OS there should an icon in your taskbar with the Tailscale logo) and login with your account then choose to connect.
+
+    <img width="236" height="299" alt="Screenshot 2026-05-29 at 9 55 51 PM" src="https://github.com/user-attachments/assets/15384156-5e27-46d1-afae-4241d49f9bba" />
+
 4. Back to your Tailscale admin. You may need to approve your device before it can successfully connect to your Tailnet (Tailscale Network).
 
     <img width="100%" alt="Machine approval preview" src="https://github.com/user-attachments/assets/5408b5bb-a4e4-465e-961e-ea36b39bc3a2" />
