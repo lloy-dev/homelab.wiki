@@ -166,3 +166,6 @@ services:
 
 4. Click on save and you should be able to login with the accounts you created in your Vaultwarden server.
 
+## Want More?
+
+There's a nice [list of applications](https://github.com/awesome-selfhosted/awesome-selfhosted) you can self-host. Most likely you can just pair them with a Tailscale sidecar and it should work. You can also check out a few samples I went through in the [support/v1 branch](https://github.com/lloy-dev/homelab/tree/support/v1). Have fun~
