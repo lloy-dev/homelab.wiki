@@ -20,7 +20,7 @@ Tailscale will allow you to access your machines/servers remotely without exposi
 
 ## Docker Setup
 
-You can use [Docker Desktop](https://docs.docker.com/desktop/) if you prefer having a GUI but you'll only need Docker Engine and Docker Compose for a minimal setup.
+You can use [Docker Desktop](https://docs.docker.com/desktop/) for Mac/Windows. For Linux, I recommend only installing Docker Engine and Docker Compose for a minimal setup.
 
 ## Simple Vaultwarden Guide
 
