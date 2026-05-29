@@ -1,8 +1,9 @@
 ## HomeLab
 
 [Home](./)\
-[[Beginner Guide]]\
 [Backup](./#backup)
+
+## [[Beginner Guide]]
 
 ## Setup Guide
 
