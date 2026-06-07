@@ -97,7 +97,7 @@ services:
       - TS_USERSPACE=false
       - TS_SERVE_CONFIG=/config/tailscale.json
     volumes:
-      - .ts-data:/var/lib/tailscale
+      - ./ts-data:/var/lib/tailscale
       - ./config:/config
     devices:
       - /dev/net/tun:/dev/net/tun
@@ -108,7 +108,7 @@ services:
     <img width="792" height="545" alt="image" src="https://github.com/user-attachments/assets/24b05642-3f0b-42d9-887d-11f42d83ed73" />
 
 3. Back to your `docker-compose.yml` file, update the `DOMAIN` environment of `vaultwarden`. `vaultwarden-test` came from the `hostname` of `vaultwarden-tailscale` (docker compose file). Make sure to replace the `xxx`.
-    ```
+    ```yml
     environment:
       DOMAIN: "https://vaultwarden-test.xxx.ts.net"
     ```
@@ -118,13 +118,13 @@ services:
 
 5. Click on generate key and make sure to copy the generated key as it will only show once. If you have not copied it, feel free to revoke it and generate a new one.
 6. Back to your `docker-compose.yml` file, update the `TS_AUTHKEY` environment of `vaultwarden-tailscale` using the key you generated earlier.
-    ```
+    ```yml
     environment:
       - TS_AUTHKEY=tskey-auth-here
     ```
 7. One more thing you'll need is a config file. If you remember from step 1, we removed the `ports` so we'll need a config file to reverse proxy the ports in Tailscale making it accessible through https://vaultwarden-test.xxx.ts.net.
 8. Create a config folder and a `tailscale.json` file inside that folder. Add the following in that file.
-```
+```json
 {
   "TCP": {
     "443": {
