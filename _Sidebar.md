@@ -1,7 +1,7 @@
 ## HomeLab
 
 [Home](./)\
-[User Setup](./#user-setup)
+[User Setup](./#user-setup)\
 [Backup](./#backup)
 
 ## [[Beginner Guide]]
